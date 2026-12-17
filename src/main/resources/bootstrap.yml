@@ -77,3 +77,6 @@ management:
       show-details: always
     env:
       keys-to-sanitize: ""
+logging:
+  file:
+    name: logs/app.log
