@@ -8,7 +8,7 @@ pipeline {
         APP_NAME = "email-message-service"
         IMAGE_TAG = "${env.BUILD_NUMBER}"
         GIT_BRANCH = "${env.BRANCH_NAME ?: 'main'}"
-        SPRING_PROFILES_ACTIVE = 'test'
+        SPRING_PROFILES_ACTIVE = 'local'
         KAFKA_PORT = '9092'
     }
 
@@ -21,7 +21,7 @@ pipeline {
                          sh """
                             if [ ! -d .git ]; then
                                 git init
-                                git remote add origin git@github.com:ums-messaging/schedule-service.git
+                                git remote add origin git@github.com:ums-messaging/email-message-service.git
                                 git pull origin $GIT_BRANCH
                             else
                                 git fetch origin $GIT_BRANCH
@@ -81,7 +81,7 @@ pipeline {
                                "docker login ${REGISTRY} --username jang314 --password jang314",
                                "cd /data/schedule-service",
                                "export HOST_IP=\$(hostname -i)",
-                               "export IMAGE_TAG=${IMAGE_TAG}",
+                               "export EMAIL_IMAGE_TAG=${IMAGE_TAG}",
                                "docker stop ${APP_NAME} || true",
                                "docker rm ${APP_NAME} || true",
                                "docker-compose pull && docker-compose up -d"
