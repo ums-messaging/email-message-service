@@ -3,8 +3,6 @@ server:
 spring:
   application:
     name: email-message-service
-  profiles:
-    active: ${SPRING_PROFILES_ACTIVE:local}
     jackson:
       property-naming-strategy: SNAKE_CASE
     data:
@@ -16,11 +14,6 @@ spring:
       cloud:
         bus:
           enabled: true
-  datasource:
-    driver-class-name: org.mariadb.jdbc.Driver
-    url: jdbc:mariadb://localhost:3306/ums
-    username: root
-    password: jang314
   jpa:
     hibernate:
       ddl-auto: update

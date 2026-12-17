@@ -5,17 +5,6 @@ spring:
     name: email-message-service
   profiles:
     active: dev
-    jackson:
-      property-naming-strategy: SNAKE_CASE
-    data:
-      redis:
-        host: redis
-        port: 6379
-    config:
-      import: optional:configserver:http://config-server:8888
-      cloud:
-        bus:
-          enabled: true
   datasource:
     driver-class-name: org.mariadb.jdbc.Driver
     url: jdbc:mariadb://email-db-server:3306/ums
@@ -42,41 +31,6 @@ spring:
       value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
     admin:
       fail-fast: false
-eureka:
-  instance:
-    prefer-ip-address: true
-    ip-address: ${host_ip:localhost}
-    hostname: ${host_ip:localhsot}
-    instance-id: ${spring.application.name}:${host_ip:localhost}:${random.value}
-    non-secure-port: ${server.port}
-  client:
-    register-with-eureka: true
-    fetch-registry: true
-    service-url:
-      defaultZone: http://eureka-server:8761/eureka/
-management:
-  info:
-    java:
-      enabled: true
-    os:
-      enabled: true
-    git:
-      enabled: true
-    env:
-      enabled: true
-    build:
-      enabled: true
-  endpoints:
-    web:
-      exposure:
-        include: "*"
-  endpoint:
-    shutdown:
-      enabled: true
-    health:
-      show-details: always
-    env:
-      keys-to-sanitize: ""
 logging:
   file:
     name: logs/app.log
