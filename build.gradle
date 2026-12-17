@@ -4,6 +4,11 @@ plugins {
     id 'io.spring.dependency-management' version '1.1.7'
 }
 
+apply plugin: 'java'
+apply plugin: 'org.springframework.boot'
+apply plugin: 'io.spring.dependency-management'
+apply plugin: 'jacoco'
+
 group = 'com.message'
 version = '0.0.1-SNAPSHOT'
 description = 'email-message-service'
@@ -12,12 +17,23 @@ java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(17)
     }
+
+    jacoco {
+        toolVersion = "0.8.13"
+    }
 }
 
 repositories {
-    mavenCentral()
+    maven {
+        url "http://localhost:8081/repository/maven-public/"
+        allowInsecureProtocol = true
+    }
 }
-
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
 ext {
     set('springCloudVersion', "2025.0.0")
 }
@@ -91,4 +107,37 @@ dependencyManagement {
 
 tasks.named('test') {
     useJUnitPlatform()
+}
+
+
+test {
+    finalizedBy 'jacocoTestReport'
+}
+
+jacocoTestReport {
+    dependsOn test
+
+    reports {
+        html.required = true
+        xml.required = true
+        csv.required = false
+    }
+    classDirectories.setFrom(
+            files(classDirectories.files.collect {
+                fileTree(dir: it, excludes: [
+                        '**/Q*.class'
+                ])
+            })
+    )
+    finalizedBy 'jacocoTestCoverageVerification'
+}
+
+jacocoTestCoverageVerification {
+    classDirectories.setFrom(
+            files(classDirectories.files.collect {
+                fileTree(dir: it, excludes: [
+                        '**/Q*.class'
+                ])
+            })
+    )
 }
