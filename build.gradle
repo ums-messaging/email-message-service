@@ -1,17 +1,25 @@
-plugins {
-    id 'java'
-    id 'org.springframework.boot' version '3.5.6'
-    id 'io.spring.dependency-management' version '1.1.7'
+buildscript {
+    repositories {
+        maven {
+            url "http://localhost:8081/repository/maven-public/"
+            allowInsecureProtocol = true
+        }
+    }
+    dependencies {
+        classpath "org.springframework.boot:spring-boot-gradle-plugin:3.5.6"
+        classpath "io.spring.gradle:dependency-management-plugin:1.1.7"
+    }
 }
+
 
 apply plugin: 'java'
 apply plugin: 'org.springframework.boot'
 apply plugin: 'io.spring.dependency-management'
 apply plugin: 'jacoco'
 
-group = 'com.message'
+group = 'com.ums'
 version = '0.0.1-SNAPSHOT'
-description = 'email-message-service'
+description = 'message-orchestration'
 
 java {
     toolchain {
@@ -23,26 +31,23 @@ java {
     }
 }
 
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
 repositories {
     maven {
         url "http://localhost:8081/repository/maven-public/"
         allowInsecureProtocol = true
     }
 }
-configurations {
-    compileOnly {
-        extendsFrom annotationProcessor
-    }
-}
-ext {
-    set('springCloudVersion', "2025.0.0")
-}
-dependencyManagement {
-    imports {
-        mavenBom "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"
-    }
-}
 
+
+ext {
+    springCloudVersion = "2025.0.0"
+}
 dependencies {
     implementation 'org.springframework.cloud:spring-cloud-starter-bootstrap'
     implementation 'org.springframework.boot:spring-boot-starter-data-jdbc'
@@ -104,11 +109,11 @@ dependencyManagement {
         mavenBom "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"
     }
 }
-
 tasks.named('test') {
     useJUnitPlatform()
+    systemProperty 'spring.cloud.bootstrap.enabled', 'false'
+    systemProperty 'spring.cloud.config.enabled', 'false'
 }
-
 
 test {
     finalizedBy 'jacocoTestReport'
@@ -141,3 +146,5 @@ jacocoTestCoverageVerification {
             })
     )
 }
+
+
