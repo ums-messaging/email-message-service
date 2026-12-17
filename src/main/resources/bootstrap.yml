@@ -14,6 +14,11 @@ spring:
       cloud:
         bus:
           enabled: true
+  datasource:
+    driver-class-name: org.mariadb.jdbc.Driver
+    url: jdbc:mariadb://email-db-server:3306/ums
+    username: root
+    password: jang314
   jpa:
     hibernate:
       ddl-auto: update
