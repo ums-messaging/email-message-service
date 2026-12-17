@@ -30,6 +30,7 @@ public class SendJobWorker {
     }
 
     public void work(Long jobId, MessageSendData sendData, SendReceiverList receivers) {
+        log.info("[{}] job.worker.start", receivers.jobGroup().groupId());
         EmailSendJob sendJob = repository.findById(jobId).orElseThrow();
         Path templateDir = FileUtil.createTempFile("template", ".html");
         MimeMessage mimeMessage = handler.executeHandler(templateDir, sendJob, sendData);

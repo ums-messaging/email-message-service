@@ -1,6 +1,6 @@
 package com.message.email.application.send.job;
 
-import com.message.email.adaptor.in.queue.kafka.payload.SendRequestPayload;
+import com.message.email.adaptor.in.queue.kafka.payload.JobGroupPayload;
 import com.message.email.application.exception.EmailSendRequestException;
 import com.message.email.application.exception.code.EmailSendRequestErrorCode;
 import com.message.email.application.requests.result.SendRequestQueryResult;
@@ -19,7 +19,8 @@ public class EmailSendRequestSendService {
 
 
     @Transactional
-    public SendRequestQueryResult findSendRequest(SendRequestPayload payload) {
+    public SendRequestQueryResult findSendRequest(JobGroupPayload payload) {
+        log.info("send_request_id = {}", payload.sendRequestId());
         SendRequestQueryResult result = repository.findByIdForSendRequest(payload.sendRequestId()).orElseThrow();
         EmailSendJob sendJob = result.sendJob();
 

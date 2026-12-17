@@ -28,6 +28,7 @@ public class SendManager {
     private final SmtpAgent smtpAgent;
 
     public CompletableFuture<Void> send(MimeMessage mimeMessage, SendReceiverList receivers)  {
+        log.info("[{}] send.manager.start", receivers.jobGroup().groupId());
         SendJobGroup jobGroup = receivers.jobGroup();
         ThreadPoolTaskExecutor executor = taskFactory.getExecutor(jobGroup.groupKey());
         return CompletableFuture.runAsync(() -> {

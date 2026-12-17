@@ -1,6 +1,6 @@
 package com.message.email.application.group;
 
-import com.message.email.adaptor.in.queue.kafka.payload.SendRequestPayload;
+import com.message.email.adaptor.in.queue.kafka.payload.JobGroupPayload;
 import com.message.email.application.send.job.model.SendReceiverList;
 import com.message.email.application.send.receiver.JobGroupMessageCreateService;
 import com.message.email.domain.group.SendJobGroup;
@@ -22,7 +22,7 @@ public class SendJobGroupCreateService {
     private final JobGroupMessageCreateService createService;
 
     @Transactional
-    public SendReceiverList createJobGroup(EmailSendJob sendJob, SendRequestPayload payload) {
+    public SendReceiverList createJobGroup(EmailSendJob sendJob, JobGroupPayload payload) {
         SendJobGroup jobGroup = SendJobGroup.of(sendJob.id(), payload);
         Long jobId = sendJob.id();
         SendJobGroup savedJobGroup = repository.save(jobId, jobGroup);

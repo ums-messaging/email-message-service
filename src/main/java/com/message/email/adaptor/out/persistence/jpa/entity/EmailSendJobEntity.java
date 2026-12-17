@@ -14,7 +14,14 @@ import java.time.LocalDateTime;
 
 @Getter
 @Entity
-@Table(name = "email_send_job")
+@Table(name = "email_send_job",
+        uniqueConstraints = {
+                @UniqueConstraint(
+                        name="uq_send_request_key",
+                        columnNames = {"id", "send_request_id"}
+                ),
+        }
+)
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class EmailSendJobEntity extends BaseEntity implements Persistable<Long> {
     @Id

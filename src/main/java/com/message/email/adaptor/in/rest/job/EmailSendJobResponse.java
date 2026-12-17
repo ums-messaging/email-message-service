@@ -1,14 +1,14 @@
-package com.message.email.adaptor.in.rest.send;
+package com.message.email.adaptor.in.rest.job;
 
 import com.message.email.application.requests.result.SendRequestSaveResult;
 
-public record EmailSendRequestResponse(
+public record EmailSendJobResponse(
         Long requestId,
         String groupKey,
         Integer partitionSize
 ) {
-    public static EmailSendRequestResponse of(SendRequestSaveResult result) {
-        return new EmailSendRequestResponse(
+    public static EmailSendJobResponse of(SendRequestSaveResult result) {
+        return new EmailSendJobResponse(
                 result.sendRequestId(),
                 result.groupKey(),
                 result.partitionSize()

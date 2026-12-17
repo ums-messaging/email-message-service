@@ -6,11 +6,12 @@ import com.message.email.application.requests.result.SendRequestQueryResult;
 import com.message.email.application.send.job.model.MessageSendData;
 import com.message.email.application.send.job.model.SendReceiverList;
 import com.message.email.application.send.job.worker.SendJobWorker;
-import com.message.email.domain.group.JobGroupResult;
 import com.message.email.domain.group.SendJobGroup;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
+@Slf4j
 @Component
 @RequiredArgsConstructor
 public class SendJobManager {
@@ -18,6 +19,7 @@ public class SendJobManager {
     private final SendJobWorker worker;
 
     public SendJobGroup send(SendRequestQueryResult queryResult, SendReceiverList receivers) {
+        log.info("[{}] job.manager.start", receivers.jobGroup().groupId());
         MessageFactoryContext context = MessageFactoryContext.of(queryResult);
         MessageSendData sendData = messageFactory.create(context);
         worker.work(queryResult.sendJob().id(), sendData, receivers);

@@ -1,7 +1,7 @@
-package com.message.email.adaptor.in.rest.send.request;
+package com.message.email.adaptor.in.rest.job.request;
 
 
-public record EmailSendRequestRequest(
+public record EmailSendJobRequest(
         Long requestId,
         String messageId,
         String senderKey,

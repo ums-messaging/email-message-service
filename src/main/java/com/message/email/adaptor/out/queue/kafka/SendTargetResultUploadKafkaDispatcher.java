@@ -22,10 +22,10 @@ public class SendTargetResultUploadKafkaDispatcher {
     public CompletableFuture<SendResult<String, Object>> publish(SendOutboxEvent event) {
         CompletableFuture<SendResult<String, Object>> sendResult =
                 template.send(event.topic(), event.partitionKey(), event.payload());
-        sendResult.whenComplete((r, ex) -> {
+        sendResult.whenComplete(io.opentelemetry.context.Context.current().wrapConsumer((r, ex) -> {
             if(ex != null) {
             }
-        });
+        }));
         return sendResult;
     }
 }

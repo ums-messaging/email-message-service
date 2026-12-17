@@ -7,7 +7,7 @@ import com.message.email.domain.target.SendTargetPayload;
 import java.util.List;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
-public record SendRequestPayload (
+public record JobGroupPayload(
         @JsonAlias("id")
         Long sendRequestId,
         String customerId,

@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.kafka.support.SendResult;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,7 +25,7 @@ public class SendResultUploadScheduler {
         events.stream()
                 .forEach(v -> {
                     CompletableFuture<SendResult<String, Object>> future = dispatcher.publish(v);
-                    future.whenComplete((result, ex) -> {
+                    future.whenComplete(io.opentelemetry.context.Context.current().wrapConsumer((result, ex) -> {
                         if(ex != null) {
                             if(v.retryCount() < 3) {
                                 repository.incrementRetryCount(v);
@@ -33,10 +34,8 @@ public class SendResultUploadScheduler {
                             }
                         } else {
                             repository.updateStatus(v, "PUBLISHED");
-
                         }
-                    });
+                    }));
                 });
-
     }
 }

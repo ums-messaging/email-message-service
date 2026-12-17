@@ -1,6 +1,6 @@
 package com.message.email.adaptor.in.queue.kafka.config;
 
-import com.message.email.adaptor.in.queue.kafka.payload.SendRequestPayload;
+import com.message.email.adaptor.in.queue.kafka.payload.JobGroupPayload;
 import lombok.RequiredArgsConstructor;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.common.serialization.StringDeserializer;
@@ -22,13 +22,13 @@ public class SendTargetRequestContainerFactory {
     private final KafkaProperties properties;
 
     @Bean
-    public ConsumerFactory<String, SendRequestPayload> sendTargetRequestConsumerFactory() {
+    public ConsumerFactory<String, JobGroupPayload> sendTargetRequestConsumerFactory() {
         Map<String, Object> props = new HashMap<>(properties.buildConsumerProperties());
 
         props.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, false);
 //        props.put(ConsumerConfig.MAX_POLL_RECORDS_CONFIG, 100);
 
-        JsonDeserializer<SendRequestPayload> valueDeserializer = new JsonDeserializer<>(SendRequestPayload.class);
+        JsonDeserializer<JobGroupPayload> valueDeserializer = new JsonDeserializer<>(JobGroupPayload.class);
         valueDeserializer.addTrustedPackages("com.ums.schedule");
 
         return new DefaultKafkaConsumerFactory<>(
@@ -39,10 +39,10 @@ public class SendTargetRequestContainerFactory {
     }
 
     @Bean
-    public ConcurrentKafkaListenerContainerFactory<String, SendRequestPayload>
+    public ConcurrentKafkaListenerContainerFactory<String, JobGroupPayload>
     sendTargetRequestKafkaListenerContainerFactory() {
-        ConsumerFactory<String, SendRequestPayload> factory = sendTargetRequestConsumerFactory();
-        ConcurrentKafkaListenerContainerFactory<String, SendRequestPayload> listenerFactory = new ConcurrentKafkaListenerContainerFactory<>();
+        ConsumerFactory<String, JobGroupPayload> factory = sendTargetRequestConsumerFactory();
+        ConcurrentKafkaListenerContainerFactory<String, JobGroupPayload> listenerFactory = new ConcurrentKafkaListenerContainerFactory<>();
         listenerFactory.setConsumerFactory(factory);
         listenerFactory.getContainerProperties()
                 .setAckMode(ContainerProperties.AckMode.MANUAL_IMMEDIATE);

@@ -33,6 +33,7 @@ public class SmtpSessionFactory  {
             "daum.net", 2
     );
     private final DnsClient dnsClient;
+    private final com.message.email.config.monitoring.MailMetrics metrics;
 
     @PostConstruct
     public void initialize() {
@@ -47,6 +48,7 @@ public class SmtpSessionFactory  {
                     log.warn("session create fail = {}", e.getMessage());
                 }
             }
+            metrics.group(domain).initialized(queue.size(), limit);
             sessions.put(domain, queue);
         });
     }
@@ -76,10 +78,11 @@ public class SmtpSessionFactory  {
                                 throw new RuntimeException(e);
                             }
                         });
+                metrics.group(key).initialized(queue.size(), defaultConcurrency);
                 return queue;
             });
             try {
-                return sessionPool.take();
+                return metrics.group(domain).take(sessionPool);
             } catch (InterruptedException e) {
                 e.printStackTrace();
                 throw new RuntimeException(e);
@@ -89,7 +92,7 @@ public class SmtpSessionFactory  {
     public void close(SmtpSessionInfo session) {
         BlockingQueue<SmtpSessionInfo> sessionPool = sessions.get(session.domain());
         if(sessionPool != null) {
-            sessionPool.offer(session);
+            if (sessionPool.offer(session)) metrics.group(session.domain()).returned();
         }
     }
 }

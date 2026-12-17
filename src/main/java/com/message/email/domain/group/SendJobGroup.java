@@ -1,7 +1,7 @@
 package com.message.email.domain.group;
 
 
-import com.message.email.adaptor.in.queue.kafka.payload.SendRequestPayload;
+import com.message.email.adaptor.in.queue.kafka.payload.JobGroupPayload;
 import com.message.email.adaptor.out.persistence.jpa.entity.SendJobGroupEntity;
 import com.message.email.common.code.event.SendOutboxEventType;
 import com.message.email.common.code.group.JobGroupEventType;
@@ -26,7 +26,7 @@ public record SendJobGroup(
         Integer successCount,
         Integer failCount
 ) {
-    public static SendJobGroup of(Long jobId, SendRequestPayload payload) {
+    public static SendJobGroup of(Long jobId, JobGroupPayload payload) {
         return new SendJobGroup(
                 null,
                 jobId,

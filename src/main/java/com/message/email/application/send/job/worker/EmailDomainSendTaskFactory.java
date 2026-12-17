@@ -9,6 +9,13 @@ import java.util.concurrent.ThreadPoolExecutor;
 
 @Component
 public class EmailDomainSendTaskFactory {
+    @org.springframework.beans.factory.annotation.Value("${ums.telemetry.enabled:false}")
+    private boolean telemetry;
+    private final com.message.email.config.monitoring.MailMetrics metrics;
+
+    public EmailDomainSendTaskFactory(com.message.email.config.monitoring.MailMetrics metrics) {
+        this.metrics = metrics;
+    }
     private final Map<String, ThreadPoolTaskExecutor> executors =
             new ConcurrentHashMap<>();
 
@@ -26,7 +33,9 @@ public class EmailDomainSendTaskFactory {
         executor.setRejectedExecutionHandler(
                 new ThreadPoolExecutor.CallerRunsPolicy()
         );
+        if (telemetry) com.message.email.config.observability.AsyncTelemetry.decorate(executor);
         executor.initialize();
+        metrics.group(domain).register(executor);
         return executor;
     }
 
