@@ -21,8 +21,8 @@ spring:
   datasource:
     driver-class-name: org.mariadb.jdbc.Driver
     url: jdbc:mariadb://email-db-server:3307/ums
-    username: root
-    password: jang314
+    username: ums
+    password: ums1357
   jpa:
     hibernate:
       ddl-auto: update
